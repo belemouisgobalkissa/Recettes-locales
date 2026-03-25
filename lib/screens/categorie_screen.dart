@@ -15,137 +15,141 @@ class CategoryScreen extends StatefulWidget {
 class _CategoryScreenState extends State<CategoryScreen> {
   @override
   Widget build(BuildContext context) {
-    final recipes = sampleRecipes.where((r) => r.category == widget.category).toList();
+    final recipes = sampleRecipes
+        .where((r) => r.category == widget.category)
+        .toList();
     return Scaffold(
       appBar: AppBar(title: Text(widget.category)),
+      backgroundColor: Colors.green[200],
 
-        body: LayoutBuilder(
-          builder: (context, constraints) {
-            double itemWidth = 300;
-            int crossAxisCount = (constraints.maxWidth / itemWidth).floor();
-            if (crossAxisCount < 1) crossAxisCount = 1;
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          double itemWidth = 300;
+          int crossAxisCount = (constraints.maxWidth / itemWidth).floor();
+          if (crossAxisCount < 1) crossAxisCount = 1;
 
-            return GridView.builder(
-              padding: const EdgeInsets.all(1),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: crossAxisCount,
-                crossAxisSpacing: 5,
-                mainAxisSpacing: 5,
-                childAspectRatio: 1/2,
-              ),
-              itemCount: recipes.length,
-              itemBuilder: (context, index) {
-                final recipe = recipes[index];
-                return Card(
-                  margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    /*margin: const EdgeInsets.all(5),*/
-                    /*child: ListTile(
-                      leading: Image.asset(
-                       recipe.image,
-                       width: 60,
-                       height: 60,
-                        fit: BoxFit.cover,
-                      ),*/
-                      /*crossAxisAlignment: CrossAxisAlignment.start,*/
-                    children: [
-                      Stack(
-                        children: [
-                          Image.asset(
+          return GridView.builder(
+            padding: const EdgeInsets.all(8),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: crossAxisCount,
+              crossAxisSpacing: 8,
+              mainAxisSpacing: 8,
+              childAspectRatio: 3/4,
+            ),
+            itemCount: recipes.length,
+            itemBuilder: (context, index) {
+              final recipe = recipes[index];
+
+              return Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(19),
+                  side: BorderSide(color: Colors.red, width: 4),
+                ),
+                elevation: 4,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(16)),
+                          child: Image.asset(
                             recipe.image,
                             width: double.infinity,
-                            fit: BoxFit.cover,
                             height: 200,
-                            /*alignment: Alignment.center, // centré*/
+                            fit: BoxFit.cover,
                           ),
-                          Positioned(
-                            top: 10,
-                            left: 10,
-                            child: IconButton(
-                              icon: Icon(
-                                recipe.favorite ? Icons.favorite : Icons.favorite_border,
-                                color: recipe.favorite ? Colors.red : Colors.white,
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  recipe.favorite = !recipe.favorite;
-                                });
-                                widget.onToggleFavorite(recipe, recipe.favorite);
-                              },
+                        ),
+                        Positioned(
+                          top: 10,
+                          left: 10,
+                          child: IconButton(
+                            icon: Icon(
+                              recipe.favorite ? Icons.favorite : Icons
+                                  .favorite_border,
+                              color: recipe.favorite ? Colors.red : Colors.white,
                             ),
+                            onPressed: () {
+                              setState(() {
+                                recipe.favorite = !recipe.favorite;
+                              });
+                              widget.onToggleFavorite(recipe, recipe.favorite);
+                            },
                           ),
-                        ],
-                      ),
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 15),
+                    Padding(
+                      padding: const EdgeInsets.all(2),
+                      child: Column(
                         children: [
                           Text(
-                            recipe.title, //  nom de la recette
-                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                            recipe.title, // nom de la recette
+                            style: TextStyle(
+                                fontSize: 14, fontWeight: FontWeight.bold),
+                            textAlign: TextAlign.center,
                           ),
-                          SizedBox(height: 2),
+                          SizedBox(height: 25),
+                          Text(
+                            "Recette ${recipe.num}", //  numéro de la recette
+                            style: TextStyle(fontSize: 14, color: Colors.pink[900]),
+                          ),
+                          SizedBox(height: 25),
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
-                              Expanded(
-                                child: ElevatedButton(
-                                  child: Text("Détails"),
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) => RecipeDetailScreen(recipe: recipe),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                              Expanded(
-                                child: Center(
-                                  child: Text(
-                                    "Recette ${recipe.num}",
-                                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                              child: ElevatedButton(
-                                child: Text("Voir préparation"),
+                              ElevatedButton(
+                                child: Text("Détails"),
                                 onPressed: () {
-                                  showDialog(
-                                    context: context,
-                                    builder: (_) => AlertDialog(
-                                      title: Text("Préparation de ${recipe.title}"),
-                                      content: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: recipe.steps.map((s) => Text("• $s")).toList(),
-                                      ),
-                                      actions: [
-                                        TextButton(
-                                          child: Text("Fermer"),
-                                          onPressed: () => Navigator.pop(context),
-                                        )
-                                      ],
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          RecipeDetailScreen(recipe: recipe),
                                     ),
                                   );
                                 },
                               ),
+                              ElevatedButton(
+                                child: Text("Préparation"),
+                                onPressed: () {
+                                  showDialog(
+                                    context: context,
+                                    builder: (_) =>
+                                        AlertDialog(
+                                          title: Text(
+                                              "Préparation de ${recipe.title}"),
+                                          content: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: recipe.steps.map((s) =>
+                                                Text("• $s")).toList(),
+                                          ),
+                                          actions: [
+                                            TextButton(
+                                              child: Text("Fermer"),
+                                              onPressed: () =>
+                                                  Navigator.pop(context),
+                                            )
+                                          ],
+                                        ),
+                                  );
+                                },
                               ),
                             ],
                           ),
                         ],
                       ),
-                    ],
-                  )
-                );
-              },
-            );
-          },
-        )
-
+                    ),
+                  ],
+                ),
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }
